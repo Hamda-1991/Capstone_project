@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.sqlite3
+db.sqlite3
+*.log
+
+# Django
+/staticfiles/
+/media/
+
+# Virtual environment
+venv/
+env/
+*.env
+
+# VSCode settings
+.vscode/
+
+# React / Node
+frontend/node_modules/
+frontend/build/
+frontend/.env
+
+# OS-specific
+.DS_Store
+Thumbs.db
+
+# Git
+*.swp

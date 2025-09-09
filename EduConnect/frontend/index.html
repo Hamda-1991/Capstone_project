@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>EduConnect Frontend</title>
+    <!-- React & ReactDOM -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <!-- Babel for JSX support -->
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+        background: #f4f6f8;
+      }
+      h1 {
+        color: #2c3e50;
+      }
+      ul {
+        list-style: none;
+        padding: 0;
+      }
+      li {
+        margin: 10px 0;
+        padding: 12px;
+        background: #ecf0f1;
+        border-radius: 6px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+      strong {
+        display: block;
+        color: #34495e;
+      }
+      p {
+        margin: 4px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+      const { useState, useEffect } = React;
+
+      function App() {
+        const [courses, setCourses] = useState([]);
+        const [loading, setLoading] = useState(true);
+        const [error, setError] = useState(null);
+
+        useEffect(() => {
+          fetch("http://127.0.0.1:8000/api/courses/")
+            .then((res) => {
+              if (!res.ok) throw new Error("Failed to fetch courses");
+              return res.json();
+            })
+            .then((data) => {
+              setCourses(data);
+              setLoading(false);
+            })
+            .catch((err) => {
+              setError(err.message);
+              setLoading(false);
+            });
+        }, []);
+
+        if (loading) return <p>Loading courses...</p>;
+        if (error) return <p style={{ color: "red" }}>Error: {error}</p>;
+
+        return (
+          <div>
+            <h1>EduConnect Courses</h1>
+            <ul>
+              {courses.map((course) => (
+                <li key={course.id}>
+                  <strong>{course.title}</strong>
+                  <p>{course.description}</p>
+                  <p>Progress: {course.progress || 0}%</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<App />);
+    </script>
+  </body>
+</html>

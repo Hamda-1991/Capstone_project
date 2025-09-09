@@ -1,0 +1,32 @@
+[
+  {
+    "model": "courses.course",
+    "pk": 1,
+    "fields": {
+      "title": "Python Basics",
+      "description": "Learn Python step by step.",
+      "created_at": "2025-01-01T10:00:00Z",
+      "created_by": 1
+    }
+  },
+  {
+    "model": "courses.course",
+    "pk": 2,
+    "fields": {
+      "title": "Django for Beginners",
+      "description": "Build your first Django web app.",
+      "created_at": "2025-02-01T10:00:00Z",
+      "created_by": 1
+    }
+  },
+  {
+    "model": "courses.course",
+    "pk": 3,
+    "fields": {
+      "title": "React Essentials",
+      "description": "Intro to React frontend development.",
+      "created_at": "2025-03-01T10:00:00Z",
+      "created_by": 1
+    }
+  }
+]
